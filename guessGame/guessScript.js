@@ -1,10 +1,3 @@
-    let max = 100;
-    let min = 1;
-    let sealNum = Math.floor(Math.random() * (max - min) + min);
-
-    let guessAttempt = 0;
-    let guessLimit = 10;
-
     // display prev guess
 
     function guessHistory() {
@@ -70,6 +63,15 @@ let randomRestartComment = Math.floor(Math.random() * restartComment.length);
         restartComment.value = "";
         randomRestartComment = Math.floor(Math.random() * restartComment.length);
     }
+
+    // variables
+
+    let max = 100;
+    let min = 1;
+    let sealNum = Math.floor(Math.random() * (max - min) + min);
+
+    let guessAttempt = 0;
+    let guessLimit = 10;
 
     //actual
 

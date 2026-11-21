@@ -1,0 +1,10 @@
+#myBox {
+    background-color: aquamarine;
+    width: 200px;
+    height: 200px;
+    font-size: 2rem;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 0;
+}

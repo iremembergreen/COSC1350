@@ -5,8 +5,8 @@
   [X] change content pages from flex to grid
 [X] apply an overflow function to the landing page (after grids have been implemented)
 [X] figure out why the heading links won't cooperate
-[X] correct landing page image alignment
-[ ] force footer to stick to the bottom of the page no matter content length
+[ ] correct landing page image alignment
+[X] force footer to stick to the bottom of the page no matter content length
     [ ] restyle footer buttons
     [ ] fix submit button
 [X] a better overflow for the header
@@ -31,7 +31,7 @@
       [ ] look at more sites for layout ideas 
       [ ] visual division of content, header, etc */
 
-/* general */
+/* general 
 
 body {
   background-color: #dae0d9;
@@ -60,9 +60,10 @@ img {
 /* heading */
 
 .heading {
-  display: grid;
-  grid-template-columns: 20% 50% 20% (auto-fill, minmax(1fr));
-  grid-auto-flow: column;
+  display: flex;
+  flex: auto;
+  flex-wrap: wrap;
+  flex-direction: row;
   margin: .5em;
   padding: 1em .5em;
   gap: 3em;
@@ -70,16 +71,14 @@ img {
   align-self: center;
   max-width: 40% 40%;
   max-height: fit-content(30%);
-  overflow-y: scroll;
-  overflow-x: scroll;
 }
 
 .heading img {
-  position: relative;
+  position: fixed;
 }
 
 .heading h1 {
-  position: absolute;
+  position: fixed;
   z-index: 4;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-style: oblique;
@@ -90,23 +89,27 @@ img {
 
 .heading p {
   position: relative;
-  box-sizing: border-box;
-  font-size: .9rem;
-  color: #263834;
+  flex-wrap: wrap;
+  align-self: baseline;
+  max-width: 40%;
+  max-height: 40%;
+  padding: auto;
 }
 
+/*
 .heading a:link {
   font-size: 1.5em;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   color: #426d6f;
-}
+  position: relative;
+} 
 
   .heading a:hover {
   color: #728984;
   text-decoration: underline;
 }
 
-/* footer */
+/* footer 
 
 .footing {
   display: flex;
@@ -123,7 +126,7 @@ img {
   border-left: solid 2px #426d6f;
 }
 
-/* landing */
+/* landing 
 
 .landing {
   display: grid;
@@ -163,7 +166,7 @@ img {
   align-self: center;
 }
 
-/* main */
+/* main 
 
 .main {
   display: grid;
@@ -234,38 +237,3 @@ a:hover {
     max-height: fit-content(30%);
   }
 }
-
-/* calculator
-
-.calculator form {
-  display: grid;
-  grid-template-columns: 20% 20% 20% (auto-fill, minmax(1fr));
-  grid-auto-flow: column;
-  justify-self: center;
-  align-items: center;
-  align-self: center;
-  max-width: 80%;
-  overflow-y: scroll;
-  overflow-x: scroll;
-  gap: 5%;
-}
-
-
-
-
-
-
-
-.feedback textarea {
-  position: relative;
-  width: 100%;
-  margin: .5em;
-  padding: .5em;
-  border: 2px solid #8c9e97;
-  border-radius: 30px;
-  color: #263834; 
-  background-color: #dde9e7;
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-  resize: vertical;
-}
-

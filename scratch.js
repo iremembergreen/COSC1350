@@ -1,39 +1,44 @@
-// array = a variable like structure that can 
-//             hold more than 1 value
+// eventListener = Listen for specific events to create interactive web pages
+//                            events: keydown, keyup
+//                            document.addEventListener(event, callback);
 
-let fruits = ["apple", "orange", "banana", "coconut"];
 
-//fruits.push("coconut");  //add an element
-//fruits.pop();                     //removes last element
-//fruits.unshift("mango"); //add element to beginning
-//fruits.shift();                    //removes element from beginning
+const myBox = document.getElementById("myBox");
+const moveAmount = 10;
+let x = 0;
+let y = 0;
 
-let numOfFruits = fruits.length;
-let index = fruits.indexOf("coconut");
+document.addEventListener("keydown", event => {
+    myBox.textContent = "😲";
+    myBox.style.backgroundColor = "tomato";
+});
 
-//console.log(fruits);
-//console.log(fruits[0]);
-//console.log(fruits[1]);
-//console.log(fruits[2]);
-//console.log(fruits[3]);
+document.addEventListener("keyup", event => {
+    myBox.textContent = "😀";
+    myBox.style.backgroundColor = "lightblue";
+});
 
-//console.log(numOfFruits);
-//console.log(index);
+document.addEventListener("keydown", event => {
 
-/*
-for(let i = 0; i < fruits.length; i++){
-    console.log(fruits[i]);
-}
-*/
-/*
-for(let i = fruits.length - 1; i >= 0; i--){
-    console.log(fruits[i]);
-}
-*/
+    if(event.key.startsWith("Arrow")){
+        event.preventDefault();
 
-//fruits.sort();
-//fruits.sort().reverse();
+        switch(event.key){
+            case "ArrowUp":
+                y -= moveAmount;
+                break;
+            case "ArrowDown":
+                y += moveAmount;
+                break;
+            case "ArrowLeft":
+                x -= moveAmount;
+                break;
+            case "ArrowRight":
+                x += moveAmount;
+                break;
+        }
 
-for(let fruit of fruits){
-    console.log(fruit);
-}
+        myBox.style.top = `${y}px`;
+        myBox.style.left = `${x}px`;
+    }
+});
