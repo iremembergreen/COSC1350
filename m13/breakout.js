@@ -17,6 +17,10 @@ const ctx = canvas.getContext("2d");
 let xPos = canvas.width / 2;
 let yPos = canvas.height / 2;
 
+/* score */
+let playerMiss = 0;
+let playerLives = 3;
+
 /* ball */
 let ballRadius = 15;
 let xMoveDist = 3;
@@ -107,7 +111,6 @@ if (xPos + xMoveDist > canvas.width - ballRadius || xPos + xMoveDist < ballRadiu
     yMoveDist *= -1;
     return ballRender;
   };
-};
 
 /* paddle */
 document.addEventListener("keydown", keyDownHandler, false);
@@ -152,11 +155,22 @@ function bounceBall() {
             { 
             yMoveDist = -yMoveDist;
             hittingMe.status = 0;
-            }
+            playerScore++;
+            if (playerScore == brickRow * brickCol) {
+                alert("you win yay");
+            };
+            };
         };
     };
 };
 };
+
+/* score */
+function drawScore() {
+    document.getElementById("livesRemaining").textContent = playerLives;
+    document.getElementById("hitsMissed").textContent = playerMiss;
+    document.getElementById("hits").textContent = playerScore;
+}
 
 // ----- running -----
 
@@ -166,23 +180,7 @@ function draw() {
     drawPaddle();
     drawBricks();
     bounceBall();
-
-    if (xPos + xMoveDist > canvas.width - ballRadius || xPos + xMoveDist < ballRadius) {
-      xMoveDist = -xMoveDist;
-    } if (yPos + yMoveDist < ballRadius) {
-      yMoveDist = -yMoveDist;
-    } else if (yPos + yMoveDist > canvas.height - ballRadius) {
-      if (xPos > xPaddle && xPos < xPaddle + paddleWidth) {
-        yMoveDist = -yMoveDist;
-      } else {
-        xPos = canvas.width / 2;
-        yPos = canvas.height - 40;
-        xMoveDist = 3;
-        yMoveDist = 3;
-      } 
-      xPos += xMoveDist;
-      yPos += yMoveDist;
-    }
+    drawScore();
 };
 
 const refreshRate = 5;
