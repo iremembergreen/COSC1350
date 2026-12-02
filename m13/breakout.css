@@ -1,32 +1,21 @@
 /*
-Author: 
+Author: Blair Kovacs
 Date: 
 File Name: breakout.css
 */
 
-/* CSS Reset */
 body, header, nav, main, footer, img, h1, h3, ul {
     margin: 0;
     padding: 0;
     border: 0;
 }
 
-/* 
-Remember, since the canvas element has the id=myCanvas, selecting it
-for styling can be as easy as:
-
- #myCanvas {
+#myCanvas {
+    display: block;
     border-style: solid;
-} 
-    
-Of course, since there will only be one canvas element on the page, you could also just use
-
-canvas {
-    border-style: solid;
+    margin-right: auto;
+    margin-left: auto;
 }
-
-Tip: I like to style my homework assignments to match my text editor's theme.
-*/
 
 #heading h1 {
     text-align: center;
@@ -37,18 +26,106 @@ Tip: I like to style my homework assignments to match my text editor's theme.
     margin-left: auto;
 }
 
-#myCanvas {
+#heading p {
     display: block;
-    border-style: solid;
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    width: 40%;
+    height: auto;
     margin-right: auto;
     margin-left: auto;
 }
 
-#stats {
-    text-align: center;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-right: auto;
-    margin-left: auto;
+#desc {
+    display: flex;
+    justify-content: center;
+}
+
+/* fun */
+
+#talksprite {
+    position: relative;
+    animation: talksprite 2s ease 0s infinite normal forwards;
+}
+
+#crowdsprite {
+    position: absolute;
+    padding-top: 5%;
+    animation: crowdsprite 2s ease 0s infinite normal forwards;
+}
+
+/* animation */
+
+@keyframes talksprite {
+	0% {
+		animation-timing-function: ease-out;
+		transform: scale(1);
+		transform-origin: center center;
+	}
+
+	10% {
+		animation-timing-function: ease-in;
+		transform: scale(0.91);
+	}
+
+	17% {
+		animation-timing-function: ease-out;
+		transform: scale(0.98);
+	}
+
+	33% {
+		animation-timing-function: ease-in;
+		transform: scale(0.87);
+	}
+
+	45% {
+		animation-timing-function: ease-out;
+		transform: scale(1);
+	}
+}
+
+@keyframes crowdsprite {
+	0% {
+		animation-timing-function: ease-in;
+		opacity: 1;
+		transform: translateY(-45px);
+	}
+
+	24% {
+		opacity: 1;
+	}
+
+	40% {
+		animation-timing-function: ease-in;
+		transform: translateY(-24px);
+	}
+
+	65% {
+		animation-timing-function: ease-in;
+		transform: translateY(-12px);
+	}
+
+	82% {
+		animation-timing-function: ease-in;
+		transform: translateY(-6px);
+	}
+
+	93% {
+		animation-timing-function: ease-in;
+		transform: translateY(-4px);
+	}
+
+	25%,
+	55%,
+	75%,
+	87% {
+		animation-timing-function: ease-out;
+		transform: translateY(0px);
+	}
+
+	100% {
+		animation-timing-function: ease-out;
+		opacity: 1;
+		transform: translateY(0px);
+	}
 }

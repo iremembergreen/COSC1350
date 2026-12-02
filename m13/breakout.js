@@ -18,8 +18,9 @@ let xPos = canvas.width / 2;
 let yPos = canvas.height / 2;
 
 /* score */
-let playerMiss = 0;
-let playerLives = 3;
+
+let score = 0;
+let life = 3;
 
 /* ball */
 let ballRadius = 15;
@@ -35,8 +36,8 @@ let moveRight = false;
 let moveLeft = false;
 
 /* bricks */
-let brickRow = 4;
-let brickCol = 6;
+let brickRow = 6;
+let brickCol = 4;
 let brickWidth = 90;
 let brickHeight = 25;
 let brickPadding = 10;
@@ -94,6 +95,20 @@ for (let col = 0; col < brickCol; col++) {
 };
 };
 
+function drawScore() {
+  ctx.font = "20px Cambria";
+  ctx.fillStyle = "#50C878";
+  ctx.textBaseline = "top";
+  ctx.textAlign = "left";
+  ctx.fillText(`Points: ${score}`, 5, 5);
+};
+
+function drawLives() {
+  ctx.font = "20px Cambria";
+  ctx.fillStyle = "#DE3163";
+  ctx.fillText(`Lives: ${life}`, 535, 5)
+}
+
 // ----- movement -----
 
 /* ball */
@@ -107,10 +122,12 @@ function drawBall() {
 if (xPos + xMoveDist > canvas.width - ballRadius || xPos + xMoveDist < ballRadius) {
     xMoveDist *= -1;
     return ballRender;
-  }; if (yPos + yMoveDist > canvas.height - ballRadius || yPos + yMoveDist < ballRadius) {
-    yMoveDist *= -1;
-    return ballRender;
+  }; 
+
+  if (yPos + yMoveDist < ballRadius) {
+    yMoveDist *= 1;
   };
+};
 
 /* paddle */
 document.addEventListener("keydown", keyDownHandler, false);
@@ -153,24 +170,19 @@ function bounceBall() {
                     yPos < hittingMe.yPos + brickHeight
                 )
             { 
+            /* win */
             yMoveDist = -yMoveDist;
             hittingMe.status = 0;
-            playerScore++;
-            if (playerScore == brickRow * brickCol) {
-                alert("you win yay");
-            };
-            };
+            score++;
+            if (score == brickRow * brickCol) {
+                alert("Yeah. Good job, kid.");
+                document.location.reload();
+            }
+            }
         };
     };
 };
 };
-
-/* score */
-function drawScore() {
-    document.getElementById("livesRemaining").textContent = playerLives;
-    document.getElementById("hitsMissed").textContent = playerMiss;
-    document.getElementById("hits").textContent = playerScore;
-}
 
 // ----- running -----
 
@@ -181,7 +193,40 @@ function draw() {
     drawBricks();
     bounceBall();
     drawScore();
+    drawLives();
+
+    /*loss*/
+    if (xPos + xMoveDist > canvas.width - ballRadius || xPos + xMoveDist < ballRadius) {
+        xMoveDist = -xMoveDist;
+    } if (yPos + yMoveDist < ballRadius) {
+        yMoveDist = -yMoveDist;
+    } else if (yPos + yMoveDist > canvas.height - ballRadius) {
+        if (xPos > xPaddle && xPos < xPaddle + paddleWidth) {
+            yMoveDist = -yMoveDist;
+        } else {
+            life--;
+            if(!life) {
+                alert("I thought I had a guy, but I don't.");
+                document.location.reload();
+            } else {
+                xPos = canvas.width / 2;
+                yPos = canvas.height - 50;
+                xMoveDist = 3;
+                yMoveDist = -3;
+                xPaddle = (canvas.width - paddleWidth) / 2;
+            };
+        };
+    };
+
+    if (moveRight && xPaddle < canvas.width - paddleWidth) {
+        xPaddle += 3;
+    } else if (moveLeft && xPaddle > 0) {
+        xPaddle -= 3;
+    };
 };
+
+xPos += xMoveDist;
+yPos += yMoveDist;
 
 const refreshRate = 5;
 const intervalID = setInterval(draw, refreshRate);

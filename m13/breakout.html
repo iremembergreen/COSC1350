@@ -11,24 +11,30 @@
 
   <head>
     <meta charset="utf-8" />
-    <title>Guessing Game</title>
+    <title>Breakout</title>
     <link href="breakout.css" rel="stylesheet" type="text/css">
   </head>
   <body>
     <section id="heading">
       <header>
         <h1>Breakout Game</h1>
+        <p>"Alright, here's what you're gonna do. You're gonna get in there and move that paddle around with your mouse. No other controls. Then you're gonna break all of the bricks. No more, no less. You miss the ball three times, you're on the phone with me. Ya got it?"</p>
       </header>
+      <section id="desc">
+        <div id="talksprite">
+          <img src="/images/mike ehrmantrout.png/">
+        </div>
+        <div id="crowdsprite">
+          <img src="/images/sealcrowd.png/">
+        </div>
+      </section>
+        <section>
+          
+        </section>
     </section>
     <section id="game">
         <canvas id="myCanvas" width="600" height="400"></canvas>
         <script src="breakout.js"></script>
-    </section>
-    <section id="stats">
-      <p id="livesRemaining"></p>
-      <p id="hits"></p>
-      <p id="hitsMissed"></p>
-    </section>
   </body>
 
 </html>
