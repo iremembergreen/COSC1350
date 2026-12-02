@@ -62,7 +62,7 @@ for (let col = 0; col < brickCol; col++) {
 function ballRender() {
   ctx.beginPath();
   ctx.arc(xPos, yPos, ballRadius, 0, Math.PI * 2);
-  ctx.fillStyle = "#1A1110"
+  ctx.fillStyle = "#468FEA"
   ctx.fill();
   ctx.closePath();
 };
@@ -71,7 +71,7 @@ function ballRender() {
 function drawPaddle() {
   ctx.beginPath();
   ctx.rect(xPaddle, canvas.height-paddleHeight, paddleWidth, paddleHeight);
-  ctx.fillStyle = "#8B8589";
+  ctx.fillStyle = "#FF9966";
   ctx.fill();
   ctx.closePath();
 };
@@ -87,7 +87,7 @@ for (let col = 0; col < brickCol; col++) {
             bricks[col][row].yPos = yBrick;
             ctx.beginPath();
             ctx.rect(xBrick, yBrick, brickWidth, brickHeight);
-            ctx.fillStyle = "#81D8D0";
+            ctx.fillStyle = "#FB607F";
             ctx.fill();
             ctx.closePath;
         };
